@@ -116,6 +116,39 @@ Captured directly from `tools/call` → `propose_seo_diff` against `https://agen
  </html>
 ```
 
+## Free Hosted/CLI vs Self-Host Kit ($29 Solo / $79 Agency)
+
+Disclosure: I maintain AgentSEO Guard. The public sandbox MCP endpoint, GitHub Marketplace Action, and zero-dependency CLI are free. The paid edition is a separate 13-file Cloudflare Worker Self-Host Kit ZIP for teams that want to run audits inside their own Cloudflare account.
+
+| | Free (Hosted MCP + CLI + Action) | Self-Host Kit ($29 Solo / $79 Agency) |
+| --- | --- | --- |
+| What you get | Hosted `/mcp` sandbox (`io.github.applecore2002-sketch/agentseo-guard-mcp`), [GitHub Marketplace Action](https://github.com/marketplace/actions/agentseo-guard-static-html-audit) (`v1.0.0`), and [`agentseo-check`](https://github.com/applecore2002-sketch/agentseo-check) CLI | 13-file Cloudflare Worker Self-Host Kit ZIP (source code included, editable for internal pipelines) |
+| Pricing | $0, MIT open-source tooling and public ephemeral sandbox | $29 Solo / $79 Agency, one-time (no subscription, no monthly fee, no usage renewal) |
+| Data path | Ephemeral public Worker sandbox (`storageMode: ephemeral-sandbox`) | Runs in your own Cloudflare account so unpublished or client sites never leave your account |
+| Best for | Testing static HTML audits, solo experiments, and open-source CI checks | Agencies auditing multiple client sites or teams needing account isolation and source ownership |
+
+Start with the free hosted endpoint (no signup, no API key):
+
+```json
+{
+  "mcpServers": {
+    "agentseo-guard": {
+      "url": "https://agentseo-guard.applecore-mcp.workers.dev/mcp"
+    }
+  }
+}
+```
+
+```bash
+curl -sS https://agentseo-guard.applecore-mcp.workers.dev/mcp
+```
+
+- **Product page & interactive sandbox:** https://agentseo-guard.applecore-mcp.workers.dev/
+- **Official MCP Registry:** `io.github.applecore2002-sketch/agentseo-guard-mcp` (`v1.0.0`)
+- **Glama Connector:** [OWNERSHIP_VERIFIED](https://glama.ai/mcp/connectors/dev.workers.applecore-mcp.agentseo-guard/agent-seo-guard-mcp) (`TDQS A 4.2/5.0`, uptime `100.0%`)
+- **GitHub Marketplace Action:** https://github.com/marketplace/actions/agentseo-guard-static-html-audit
+- **Honest limits:** Static HTML only (no browser-side JS rendering and no headless browser). Evaluate your site with the free sandbox or CLI before buying; Solo and Agency ship the same 13-file ZIP (Solo for single-site/personal use, Agency for multi-client/team use). No ranking, indexing, or traffic guarantees.
+
 ## Honest Scope & Free Sandbox Boundaries
 
 - **Ephemeral Public Sandbox:** The hosted endpoint runs in `storageMode: "ephemeral-sandbox"` with a bounded FIFO in-memory store (up to `100` audit runs, `100` proposals, and `100` audit logs per Worker isolate). Data is non-durable and may evict after traffic or isolate restarts.
