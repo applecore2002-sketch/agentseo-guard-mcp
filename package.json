@@ -1,0 +1,36 @@
+{
+  "name": "agentseo-guard-mcp",
+  "mcpName": "io.github.applecore2002-sketch/agentseo-guard-mcp",
+  "version": "0.1.0",
+  "description": "Remote Streamable HTTP MCP server and zero-dependency stdio bridge for AgentSEO Guard — browserless 6-signal static HTML SEO auditor with deterministic Git unified diffs and byte-exact revert patches.",
+  "type": "module",
+  "bin": {
+    "agentseo-guard-mcp": "./index.mjs"
+  },
+  "main": "./index.mjs",
+  "scripts": {
+    "start": "node index.mjs",
+    "verify": "node scripts/verify-mcp.mjs",
+    "check": "node --check index.mjs && node --check scripts/verify-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "remote-mcp",
+    "seo-audit",
+    "static-site",
+    "unified-diff",
+    "cloudflare-pages",
+    "cloudflare-workers",
+    "git-patch"
+  ],
+  "homepage": "https://agentseo-guard.applecore-mcp.workers.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/applecore2002-sketch/agentseo-guard-mcp.git"
+  },
+  "license": "MIT"
+}
