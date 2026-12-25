@@ -1,0 +1,152 @@
+# AgentSEO Guard MCP
+
+Remote **Streamable HTTP MCP server** (and zero-dependency local **stdio** bridge) for browserless static HTML SEO metadata auditing, deterministic Git unified diff generation, human approval export, and byte-exact revert patches.
+
+- **Remote MCP Endpoint:** `https://agentseo-guard.applecore-mcp.workers.dev/mcp`
+- **Interactive Sandbox:** https://agentseo-guard.applecore-mcp.workers.dev/
+- **Protocol:** JSON-RPC 2.0 over Streamable HTTP (`2025-03-26`) with CORS & `OPTIONS` preflight support
+- **Auth:** No signup and no API key required for the public sandbox (`storageMode: ephemeral-sandbox`)
+
+## 3-Line Quickstart
+
+```bash
+curl -sS https://agentseo-guard.applecore-mcp.workers.dev/mcp
+node scripts/verify-mcp.mjs
+```
+
+Or add `https://agentseo-guard.applecore-mcp.workers.dev/mcp` directly to any remote MCP client below.
+
+## Client Configuration
+
+### Claude Desktop, Cursor & Windsurf (Remote Streamable HTTP)
+
+```json
+{
+  "mcpServers": {
+    "agentseo-guard": {
+      "url": "https://agentseo-guard.applecore-mcp.workers.dev/mcp"
+    }
+  }
+}
+```
+
+### Claude Code
+
+```bash
+claude mcp add --transport http agentseo-guard https://agentseo-guard.applecore-mcp.workers.dev/mcp
+```
+
+### VS Code (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "agentseo-guard": {
+      "type": "http",
+      "url": "https://agentseo-guard.applecore-mcp.workers.dev/mcp"
+    }
+  }
+}
+```
+
+### Local Stdio Bridge (Optional, Node.js 18+)
+
+Use the zero-dependency stdio-to-Streamable-HTTP bridge in [`index.mjs`](./index.mjs):
+
+```json
+{
+  "mcpServers": {
+    "agentseo-guard": {
+      "command": "node",
+      "args": ["index.mjs"]
+    }
+  }
+}
+```
+
+Optional environment variables:
+- `AGENTSEO_MCP_URL` — Override the MCP endpoint (defaults to `https://agentseo-guard.applecore-mcp.workers.dev/mcp`)
+- `AGENTSEO_API_TOKEN` — Optional bearer token header for self-hosted deployments behind authentication (unused on the public sandbox)
+
+## Available MCP Tools (Glama TDQS 1.0 Compliant)
+
+All four tools define strict JSON schemas (`additionalProperties: false`, required fields, per-property descriptions) and zero-contradiction MCP annotations.
+
+| Tool | Required Inputs | Key Optional Inputs | Output Summary | Annotations |
+| --- | --- | --- | --- | --- |
+| **`audit_page_seo`** | `html` (string) | `filePath` (string) | Read-only 6-signal audit (`title`, `meta description`, `canonical`, `og:image`, `JSON-LD`, single `h1`), score `0–100`, structured issues, `liveSiteMutated: false`, `rankingGuarantee: false`. | `readOnlyHint: true` · `destructiveHint: false` · `idempotentHint: true` · `openWorldHint: false` |
+| **`propose_seo_diff`** | `html` (string) | `filePath`, `baseUrl`, `autoDraft`, `auditRunId`, `fixes` (`title`, `description`, `canonical`, `ogImage`, `h1`, `demoteExtraH1`, `jsonLd`) | Pending proposal (`proposalId`), `scoreBefore`/`scoreAfter`, SHA-256 `beforeHash`/`afterHash`, Git-compatible `unifiedDiff`, inverse `revertDiff`, `liveSiteMutated: false`. | `readOnlyHint: false` · `destructiveHint: false` · `idempotentHint: false` · `openWorldHint: false` |
+| **`approve_and_export_patch`** | `proposalId` (string) | `approver` (string) | Marks proposal `approved`, records audit log entry, returns verified `unifiedDiff`, `revertDiff`, SHA-256 hashes, and `git apply` instructions. Repeatable (`idempotentReplay`). | `readOnlyHint: false` · `destructiveHint: false` · `idempotentHint: true` · `openWorldHint: false` |
+| **`revert_seo_patch`** | `proposalId` (string) | `actor` (string), `reason` (string) | Marks proposal `reverted`, returns verified inverse `revertDiff` with `exactRestoreVerified: true` confirming byte-exact rollback to `beforeHash`. | `readOnlyHint: false` · `destructiveHint: false` · `idempotentHint: true` · `openWorldHint: false` |
+
+## Example ASCII Unified Diff Output
+
+Captured directly from `tools/call` → `propose_seo_diff` against `https://agentseo-guard.applecore-mcp.workers.dev/mcp`:
+
+```diff
+--- a/index.html
++++ b/index.html
+@@ -1,11 +1,23 @@
+ <!doctype html>
+ <html lang="en">
+ <head>
+-  <title>Docs</title>
++  <title>Guide — Static Reference Guide and Technical Documentation</title>
++  <meta name="description" content="Guide: technical documentation, static HTML metadata checklist, and reviewable Git diff guidance for web maintainers. Includes structured metadata and rol." />
++  <link rel="canonical" href="https://example.com/" />
++  <meta property="og:image" content="https://example.com/og-card.png" />
++  <script type="application/ld+json">
++{
++  "@context": "https://schema.org",
++  "@type": "WebPage",
++  "name": "Guide — Static Reference Guide and Technical Documentation",
++  "description": "Guide: technical documentation, static HTML metadata checklist, and reviewable Git diff guidance for web maintainers. Includes structured metadata and rol.",
++  "url": "https://example.com/"
++}
++  </script>
+ </head>
+ <body>
+   <h1>Guide</h1>
+-  <h1>Extra</h1>
++  <h2>Extra</h2>
+   <p>Static documentation page.</p>
+ </body>
+ </html>
+```
+
+## Honest Scope & Free Sandbox Boundaries
+
+- **Ephemeral Public Sandbox:** The hosted endpoint runs in `storageMode: "ephemeral-sandbox"` with a bounded FIFO in-memory store (up to `100` audit runs, `100` proposals, and `100` audit logs per Worker isolate). Data is non-durable and may evict after traffic or isolate restarts.
+- **Static HTML Only:** Parses raw HTML text without running JavaScript or a headless browser. Client-side JS-injected metadata tags are outside scope.
+- **Human Approval Gate:** No tool edits your repository or live production site directly. Maintainers review and apply exported patches manually via `git apply`.
+- **No Ranking Guarantees:** Audits technical HTML metadata hygiene only. Does not promise or guarantee search engine indexing, rankings, or traffic outcomes.
+- **Safe URL & Path Validation:** Rejects non-HTTPS canonical/`og:image` URLs, loopback/private/metadata IP ranges, unsafe URI schemes, and path traversal sequences in `filePath`.
+
+## Verification
+
+Run the included zero-dependency end-to-end check against the live endpoint:
+
+```bash
+npm run verify
+```
+
+`scripts/verify-mcp.mjs` checks:
+- `server.json` & `glama.json` schema hygiene
+- `GET /mcp` discovery metadata & CORS headers
+- `OPTIONS /mcp` `204` preflight response
+- `initialize` (`protocolVersion`, `serverInfo.title`, `instructions`), `notifications/initialized` (`202`), `ping`
+- `tools/list` Glama TDQS 1.0 schema and annotation checks across all 4 tools
+- Full `tools/call` lifecycle: `audit_page_seo` → `propose_seo_diff` → `approve_and_export_patch` (idempotent replay) → `revert_seo_patch` (`exactRestoreVerified: true`)
+- Error responses for unknown method (`-32601`), malformed JSON (`-32700`), and unknown tool (`isError: true`)
+
+## Guides & Resources
+
+- [Static Site SEO Audit for Cloudflare Pages](https://agentseo-guard.applecore-mcp.workers.dev/guides/static-site-seo-audit-cloudflare-pages)
+- [Safe AI SEO Edits With Git Unified Diff Workflow](https://agentseo-guard.applecore-mcp.workers.dev/guides/git-unified-diff-seo-workflow)
+- [Remote MCP SEO Audit Without Headless Chrome](https://agentseo-guard.applecore-mcp.workers.dev/guides/remote-mcp-seo-audit-without-headless-chrome)
+- [AgentSEO Guard `llms.txt`](https://agentseo-guard.applecore-mcp.workers.dev/llms.txt)
+- [n8n Human-Approval Workflow Template](https://agentseo-guard.applecore-mcp.workers.dev/templates/n8n-agentseo-approval.json)
+
+## License
+
+[MIT](./LICENSE) © 2026 AgentSEO Guard
