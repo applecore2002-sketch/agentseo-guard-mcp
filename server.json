@@ -3,7 +3,7 @@
   "name": "io.github.applecore2002-sketch/agentseo-guard-mcp",
   "title": "AgentSEO Guard MCP",
   "description": "Browserless static HTML SEO auditor generating reversible Git unified diffs via remote MCP.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "websiteUrl": "https://agentseo-guard.applecore-mcp.workers.dev/",
   "repository": {
     "url": "https://github.com/applecore2002-sketch/agentseo-guard-mcp",
