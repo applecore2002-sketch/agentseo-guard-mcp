@@ -1,4 +1,6 @@
 # AgentSEO Guard MCP
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-applecore2002-sketch-agentseo-guard-mcp-5a9ae94f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-applecore2002-sketch-agentseo-guard-mcp-5a9ae94f)
+
 
 Remote **Streamable HTTP MCP server** (and zero-dependency local **stdio** bridge) for browserless static HTML SEO metadata auditing, deterministic Git unified diff generation, human approval export, and byte-exact revert patches.
 
