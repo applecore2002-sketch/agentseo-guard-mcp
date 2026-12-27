@@ -9,11 +9,11 @@ Remote **Streamable HTTP MCP server** (and zero-dependency local **stdio** bridg
 - **Protocol:** JSON-RPC 2.0 over Streamable HTTP (`2025-03-26`) with CORS & `OPTIONS` preflight support
 - **Auth:** No signup and no API key required for the public sandbox (`storageMode: ephemeral-sandbox`)
 
-## Try a sample audit without installing anything
+## Try a live URL or sample audit without installing anything
 
-Open the [interactive sandbox](https://agentseo-guard.applecore-mcp.workers.dev/) and keep the sample HTML. Click **1. Audit HTML SEO**. Look for **Audit complete**, six checks, and a warning about two H1 headings. If you only see tool names, you opened the MCP endpoint. Use the sandbox link above.
+Open the [interactive sandbox](https://agentseo-guard.applecore-mcp.workers.dev/) and either enter **any public `https://` URL** (`Audit Live URL` checks the 6 static HTML signals plus `/robots.txt` and `/llms.txt` availability) or keep the sample HTML and click **1. Audit HTML SEO**.
 
-To review a proposed fix, click **2. Generate PR Diff Proposal**. Check the diff and leave the proposal pending. Nothing is published to your site. Use sample data only in the public sandbox.
+From any audit result you can click **2. Generate PR Diff Proposal** to inspect a reversible unified Git diff, or click **Export Printable Client Audit Report (HTML)** to download a standalone client-ready report. Nothing is published to your site. Use sample or public data only in the public sandbox.
 
 ## 3-Line Quickstart
 
