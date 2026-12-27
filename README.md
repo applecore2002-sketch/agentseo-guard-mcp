@@ -9,7 +9,15 @@ Remote **Streamable HTTP MCP server** (and zero-dependency local **stdio** bridg
 - **Protocol:** JSON-RPC 2.0 over Streamable HTTP (`2025-03-26`) with CORS & `OPTIONS` preflight support
 - **Auth:** No signup and no API key required for the public sandbox (`storageMode: ephemeral-sandbox`)
 
+## Try a sample audit without installing anything
+
+Open the [interactive sandbox](https://agentseo-guard.applecore-mcp.workers.dev/) and keep the sample HTML. Click **1. Audit HTML SEO**. Look for **Audit complete**, six checks, and a warning about two H1 headings. If you only see tool names, you opened the MCP endpoint. Use the sandbox link above.
+
+To review a proposed fix, click **2. Generate PR Diff Proposal**. Check the diff and leave the proposal pending. Nothing is published to your site. Use sample data only in the public sandbox.
+
 ## 3-Line Quickstart
+
+For developer verification, run these commands from the repository root. They contact the hosted endpoint.
 
 ```bash
 curl -sS https://agentseo-guard.applecore-mcp.workers.dev/mcp
@@ -124,7 +132,7 @@ Disclosure: I maintain AgentSEO Guard. The public sandbox MCP endpoint, GitHub M
 | --- | --- | --- |
 | What you get | Hosted `/mcp` sandbox (`io.github.applecore2002-sketch/agentseo-guard-mcp`), [GitHub Marketplace Action](https://github.com/marketplace/actions/agentseo-guard-static-html-audit) (`v1.0.0`), and [`agentseo-check`](https://github.com/applecore2002-sketch/agentseo-check) CLI | 13-file Cloudflare Worker Self-Host Kit ZIP (source code included, editable for internal pipelines) |
 | Pricing | $0, MIT open-source tooling and public ephemeral sandbox | $29 Solo / $79 Agency, one-time (no subscription, no monthly fee, no usage renewal) |
-| Data path | Ephemeral public Worker sandbox (`storageMode: ephemeral-sandbox`) | Runs in your own Cloudflare account so unpublished or client sites never leave your account |
+| Data path | Ephemeral public Worker sandbox (`storageMode: ephemeral-sandbox`) | Deploys to your Cloudflare account, where you manage storage and access to unpublished or client HTML |
 | Best for | Testing static HTML audits, solo experiments, and open-source CI checks | Agencies auditing multiple client sites or teams needing account isolation and source ownership |
 
 Start with the free hosted endpoint (no signup, no API key):

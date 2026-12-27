@@ -37,8 +37,15 @@ async function check(name, fn) {
   console.log(`PASS [${passed}] ${name}`);
 }
 
+/** Mark each verifier request so sample audits stay out of external metrics. */
+function verifierFetch(init = {}) {
+  const headers = new Headers(init.headers);
+  headers.set("x-agentseo-internal", "1");
+  return fetch(ENDPOINT, { ...init, headers });
+}
+
 async function rpc(method, params, id = 1) {
-  const res = await fetch(ENDPOINT, {
+  const res = await verifierFetch({
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -72,7 +79,7 @@ async function main() {
   });
 
   await check("GET /mcp discovery metadata and CORS header", async () => {
-    const res = await fetch(ENDPOINT);
+    const res = await verifierFetch();
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("access-control-allow-origin"), "*");
     const body = await res.json();
@@ -81,7 +88,7 @@ async function main() {
   });
 
   await check("OPTIONS /mcp CORS preflight", async () => {
-    const res = await fetch(ENDPOINT, { method: "OPTIONS" });
+    const res = await verifierFetch({ method: "OPTIONS" });
     assert.equal(res.status, 204);
     assert.equal(res.headers.get("access-control-allow-origin"), "*");
     assert.match(res.headers.get("access-control-allow-methods") || "", /POST/);
@@ -106,7 +113,7 @@ async function main() {
   });
 
   await check("POST notifications/initialized returns 202", async () => {
-    const res = await fetch(ENDPOINT, {
+    const res = await verifierFetch({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -255,7 +262,7 @@ async function main() {
     assert.equal(badMethod.status, 404);
     assert.equal(badMethod.json.error.code, -32601);
 
-    const badJson = await fetch(ENDPOINT, {
+    const badJson = await verifierFetch({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: "{not-json",
