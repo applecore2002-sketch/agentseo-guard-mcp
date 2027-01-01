@@ -6,5 +6,6 @@
     "agentseo-guard": {
       "httpUrl": "https://agentseo.locafact.com/mcp"
     }
-  }
+  },
+  "contextFileName": "GEMINI.md"
 }
