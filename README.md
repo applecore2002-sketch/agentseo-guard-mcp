@@ -4,14 +4,14 @@
 
 Remote **Streamable HTTP MCP server** (and zero-dependency local **stdio** bridge) for browserless static HTML SEO metadata auditing, deterministic Git unified diff generation, human approval export, and byte-exact revert patches.
 
-- **Remote MCP Endpoint:** `https://agentseo-guard.applecore-mcp.workers.dev/mcp`
-- **Interactive Sandbox:** https://agentseo-guard.applecore-mcp.workers.dev/
+- **Remote MCP Endpoint:** `https://agentseo.locafact.com/mcp`
+- **Interactive Sandbox:** https://agentseo.locafact.com/
 - **Protocol:** JSON-RPC 2.0 over Streamable HTTP (`2025-03-26`) with CORS & `OPTIONS` preflight support
 - **Auth:** No signup and no API key required for the public sandbox (`storageMode: ephemeral-sandbox`)
 
 ## Try a live URL or sample audit without installing anything
 
-Open the [interactive sandbox](https://agentseo-guard.applecore-mcp.workers.dev/) and either enter **any public `https://` URL** (`Audit Live URL` checks the 6 static HTML signals plus `/robots.txt` and `/llms.txt` availability) or keep the sample HTML and click **1. Audit HTML SEO**.
+Open the [interactive sandbox](https://agentseo.locafact.com/) and either enter **any public `https://` URL** (`Audit Live URL` checks the 6 static HTML signals plus `/robots.txt` and `/llms.txt` availability) or keep the sample HTML and click **1. Audit HTML SEO**.
 
 From any audit result you can click **2. Generate PR Diff Proposal** to inspect a reversible unified Git diff, or click **Export Printable Client Audit Report (HTML)** to download a standalone client-ready report. Nothing is published to your site. Use sample or public data only in the public sandbox.
 
@@ -20,13 +20,21 @@ From any audit result you can click **2. Generate PR Diff Proposal** to inspect 
 For developer verification, run these commands from the repository root. They contact the hosted endpoint.
 
 ```bash
-curl -sS https://agentseo-guard.applecore-mcp.workers.dev/mcp
+curl -sS https://agentseo.locafact.com/mcp
 node scripts/verify-mcp.mjs
 ```
 
-Or add `https://agentseo-guard.applecore-mcp.workers.dev/mcp` directly to any remote MCP client below.
+Or add `https://agentseo.locafact.com/mcp` directly to any remote MCP client below.
 
 ## Client Configuration
+
+### Gemini CLI Extension (Zero-Config Install)
+
+Install directly via [`gemini-extension.json`](./gemini-extension.json):
+
+```bash
+gemini extensions install https://github.com/applecore2002-sketch/agentseo-guard-mcp
+```
 
 ### Claude Desktop, Cursor & Windsurf (Remote Streamable HTTP)
 
@@ -34,7 +42,7 @@ Or add `https://agentseo-guard.applecore-mcp.workers.dev/mcp` directly to any re
 {
   "mcpServers": {
     "agentseo-guard": {
-      "url": "https://agentseo-guard.applecore-mcp.workers.dev/mcp"
+      "url": "https://agentseo.locafact.com/mcp"
     }
   }
 }
@@ -43,7 +51,7 @@ Or add `https://agentseo-guard.applecore-mcp.workers.dev/mcp` directly to any re
 ### Claude Code
 
 ```bash
-claude mcp add --transport http agentseo-guard https://agentseo-guard.applecore-mcp.workers.dev/mcp
+claude mcp add --transport http agentseo-guard https://agentseo.locafact.com/mcp
 ```
 
 ### VS Code (`.vscode/mcp.json`)
@@ -53,7 +61,7 @@ claude mcp add --transport http agentseo-guard https://agentseo-guard.applecore-
   "servers": {
     "agentseo-guard": {
       "type": "http",
-      "url": "https://agentseo-guard.applecore-mcp.workers.dev/mcp"
+      "url": "https://agentseo.locafact.com/mcp"
     }
   }
 }
@@ -75,7 +83,7 @@ Use the zero-dependency stdio-to-Streamable-HTTP bridge in [`index.mjs`](./index
 ```
 
 Optional environment variables:
-- `AGENTSEO_MCP_URL` — Override the MCP endpoint (defaults to `https://agentseo-guard.applecore-mcp.workers.dev/mcp`)
+- `AGENTSEO_MCP_URL` — Override the MCP endpoint (defaults to `https://agentseo.locafact.com/mcp`)
 - `AGENTSEO_API_TOKEN` — Optional bearer token header for self-hosted deployments behind authentication (unused on the public sandbox)
 
 ## Available MCP Tools (Glama TDQS 1.0 Compliant)
@@ -141,17 +149,17 @@ Start with the free hosted endpoint (no signup, no API key):
 {
   "mcpServers": {
     "agentseo-guard": {
-      "url": "https://agentseo-guard.applecore-mcp.workers.dev/mcp"
+      "url": "https://agentseo.locafact.com/mcp"
     }
   }
 }
 ```
 
 ```bash
-curl -sS https://agentseo-guard.applecore-mcp.workers.dev/mcp
+curl -sS https://agentseo.locafact.com/mcp
 ```
 
-- **Product page & interactive sandbox:** https://agentseo-guard.applecore-mcp.workers.dev/
+- **Product page & interactive sandbox:** https://agentseo.locafact.com/
 - **Official MCP Registry:** `io.github.applecore2002-sketch/agentseo-guard-mcp` (`v1.0.0`)
 - **Glama Connector:** [OWNERSHIP_VERIFIED](https://glama.ai/mcp/connectors/dev.workers.applecore-mcp.agentseo-guard/agent-seo-guard-mcp) (`TDQS A 4.2/5.0`, uptime `100.0%`)
 - **GitHub Marketplace Action:** https://github.com/marketplace/actions/agentseo-guard-static-html-audit
@@ -184,11 +192,11 @@ npm run verify
 
 ## Guides & Resources
 
-- [Static Site SEO Audit for Cloudflare Pages](https://agentseo-guard.applecore-mcp.workers.dev/guides/static-site-seo-audit-cloudflare-pages)
-- [Safe AI SEO Edits With Git Unified Diff Workflow](https://agentseo-guard.applecore-mcp.workers.dev/guides/git-unified-diff-seo-workflow)
-- [Remote MCP SEO Audit Without Headless Chrome](https://agentseo-guard.applecore-mcp.workers.dev/guides/remote-mcp-seo-audit-without-headless-chrome)
-- [AgentSEO Guard `llms.txt`](https://agentseo-guard.applecore-mcp.workers.dev/llms.txt)
-- [n8n Human-Approval Workflow Template](https://agentseo-guard.applecore-mcp.workers.dev/templates/n8n-agentseo-approval.json)
+- [Static Site SEO Audit for Cloudflare Pages](https://agentseo.locafact.com/guides/static-site-seo-audit-cloudflare-pages)
+- [Safe AI SEO Edits With Git Unified Diff Workflow](https://agentseo.locafact.com/guides/git-unified-diff-seo-workflow)
+- [Remote MCP SEO Audit Without Headless Chrome](https://agentseo.locafact.com/guides/remote-mcp-seo-audit-without-headless-chrome)
+- [AgentSEO Guard `llms.txt`](https://agentseo.locafact.com/llms.txt)
+- [n8n Human-Approval Workflow Template](https://agentseo.locafact.com/templates/n8n-agentseo-approval.json)
 
 ## License
 

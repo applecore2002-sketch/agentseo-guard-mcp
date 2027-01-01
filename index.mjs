@@ -2,13 +2,13 @@
 /**
  * Zero-dependency stdio-to-Streamable-HTTP MCP bridge for AgentSEO Guard.
  * Connects local MCP clients (Claude Desktop, Cursor, Windsurf, Inspector)
- * to https://agentseo-guard.applecore-mcp.workers.dev/mcp over JSON-RPC 2.0 on stdio.
+ * to https://agentseo.locafact.com/mcp over JSON-RPC 2.0 on stdio.
  */
 import readline from "node:readline";
 
 const ENDPOINT =
   process.env.AGENTSEO_MCP_URL ||
-  "https://agentseo-guard.applecore-mcp.workers.dev/mcp";
+  "https://agentseo.locafact.com/mcp";
 const API_TOKEN = process.env.AGENTSEO_API_TOKEN || "";
 let sessionId = null;
 
