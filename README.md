@@ -1,4 +1,6 @@
 # AgentSEO Guard MCP
+
+[![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-applecore2002-sketch-agentseo-guard-mcp-5a9ae94f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-applecore2002-sketch-agentseo-guard-mcp-5a9ae94f)
 
 
